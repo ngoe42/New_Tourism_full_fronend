@@ -10,6 +10,9 @@ import TestimonialFormModal from './TestimonialFormModal'
 import 'swiper/css'
 import 'swiper/css/pagination'
 
+const initialsAvatar = (name) =>
+  `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=1a3a2a&color=c9a96e`
+
 export default function Testimonials() {
   const [showForm, setShowForm] = useState(false)
   const { data } = useQuery({
@@ -23,7 +26,7 @@ export default function Testimonials() {
         rating: t.rating,
         text: t.message,
         tour: t.tour_id ? `Tour #${t.tour_id}` : 'Safari Experience',
-        avatar: t.avatar_url ?? `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1a3a2a&color=c9a96e`,
+        avatar: t.avatar_url ?? initialsAvatar(t.name),
         name: t.name,
         location: t.location ?? '',
       }))
@@ -101,6 +104,11 @@ export default function Testimonials() {
                       alt={t.name}
                       className="w-10 h-10 rounded-full object-cover ring-2 ring-gold/30"
                       loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        const fallback = initialsAvatar(t.name)
+                        if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback
+                      }}
                     />
                     <div>
                       <p className="font-sans text-sm font-semibold text-white">{t.name}</p>

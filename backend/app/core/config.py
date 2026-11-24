@@ -52,6 +52,10 @@ class Settings(BaseSettings):
     ENABLE_CANONICAL_REDIRECTS: Optional[bool] = None
     # Old Railway fallback: "https://nelsonsafari-backend-development.up.railway.app"
 
+    # Google Identity Services "OAuth 2.0 Client ID" (Web application).
+    # Enables "Continue with Google" on the review form; leave unset to hide it.
+    GOOGLE_CLIENT_ID: Optional[str] = None
+
     PESAPAL_CONSUMER_KEY: Optional[str] = None
     PESAPAL_CONSUMER_SECRET: Optional[str] = None
     PESAPAL_ENVIRONMENT: str = "sandbox"

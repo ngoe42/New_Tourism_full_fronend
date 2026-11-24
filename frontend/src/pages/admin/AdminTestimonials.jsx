@@ -38,11 +38,18 @@ export default function AdminTestimonials() {
     <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center font-sans text-sm font-bold text-green-700">
-            {t.name?.[0]?.toUpperCase() ?? 'G'}
-          </div>
+          {t.avatar_url ? (
+            <img src={t.avatar_url} alt={t.name} className="w-9 h-9 rounded-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
+          ) : (
+            <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center font-sans text-sm font-bold text-green-700">
+              {t.name?.[0]?.toUpperCase() ?? 'G'}
+            </div>
+          )}
           <div>
             <div className="font-sans text-sm font-semibold text-gray-900">{t.name}</div>
+            {t.email && (
+              <a href={`mailto:${t.email}`} className="font-sans text-xs text-green-700 hover:underline break-all">{t.email}</a>
+            )}
             <div className="font-sans text-xs text-gray-400">{t.location}</div>
           </div>
         </div>

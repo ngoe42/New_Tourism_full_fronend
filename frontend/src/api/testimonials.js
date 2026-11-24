@@ -1,6 +1,9 @@
 import apiClient from './client'
 
 export const testimonialsApi = {
+  config: () =>
+    apiClient.get('/testimonials/config').then((r) => r.data),
+
   list: (params = {}) =>
     apiClient.get('/testimonials', { params }).then((r) => r.data),
 

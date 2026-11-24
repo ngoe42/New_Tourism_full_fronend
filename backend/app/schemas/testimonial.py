@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 
 def strip_html(v: str) -> str:
@@ -10,6 +10,10 @@ def strip_html(v: str) -> str:
 
 class TestimonialCreate(BaseModel):
     name: str = Field(..., min_length=2, max_length=255)
+    # Either an email typed by the reviewer, or a Google sign-in credential
+    # (ID token) from which the backend takes the verified email and photo.
+    email: Optional[EmailStr] = None
+    google_credential: Optional[str] = Field(None, max_length=4096)
     location: Optional[str] = Field(None, max_length=255)
     rating: int = Field(..., ge=1, le=5)
     message: str = Field(..., min_length=10)
@@ -21,6 +25,12 @@ class TestimonialCreate(BaseModel):
         if v is None:
             return v
         return strip_html(v)
+
+    @model_validator(mode="after")
+    def email_or_google(self):
+        if not self.email and not self.google_credential:
+            raise ValueError("Please enter your email or continue with Google")
+        return self
 
 
 class TestimonialAdminUpdate(BaseModel):
@@ -44,9 +54,18 @@ class TestimonialResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class TestimonialAdminResponse(TestimonialResponse):
+    """Includes the reviewer's private email — only for admin endpoints."""
+    email: Optional[str] = None
+
+
 class PaginatedTestimonials(BaseModel):
     items: list[TestimonialResponse]
     total: int
     page: int
     per_page: int
     pages: int
+
+
+class PaginatedAdminTestimonials(PaginatedTestimonials):
+    items: list[TestimonialAdminResponse]

@@ -16,6 +16,8 @@ class Testimonial(Base):
         ForeignKey("tours.id", ondelete="SET NULL"), nullable=True, index=True
     )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
+    # Reviewer's email — private (admin-only), used to look up their Gravatar photo.
+    email: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     location: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     rating: Mapped[int] = mapped_column(Integer, nullable=False, default=5)
     message: Mapped[str] = mapped_column(Text, nullable=False)
