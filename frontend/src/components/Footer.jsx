@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, Phone, Mail, Instagram, Facebook, Youtube, MessageCircle, Clock, CheckCircle, ChevronRight } from 'lucide-react'
+import { MapPin, Phone, Mail, Instagram, Facebook, Youtube, MessageCircle, Clock, CheckCircle, ChevronRight, Code2, ArrowUpRight } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { experiencesApi } from '../api/experiences'
 import { useSiteSettings } from '../hooks/useSiteSettings'
@@ -26,6 +27,89 @@ const bookingPoints = [
   'Flexible cancellation',
   '24 hr response guarantee',
 ]
+
+const DEVELOPER = {
+  name: 'Kenedy Ngoe',
+  email: 'ngoekenedy@gmail.com',
+  whatsapp: '255743452348',
+}
+
+function DeveloperCredit() {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('touchstart', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('touchstart', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const message = encodeURIComponent(`Hi ${DEVELOPER.name}, I saw your work on the Nelson Tours & Safaris website and would like to talk about a project.`)
+  const emailHref = `mailto:${DEVELOPER.email}?subject=${encodeURIComponent('Website project enquiry')}&body=${message}`
+  const whatsappHref = `https://wa.me/${DEVELOPER.whatsapp}?text=${message}`
+
+  const optionClass = 'flex items-center gap-2.5 rounded-lg px-3 py-2 font-sans text-xs text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white'
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03]
+                   px-3.5 py-1.5 font-sans text-[11px] text-white/50 backdrop-blur-sm
+                   transition-all duration-300 hover:border-gold/40 hover:bg-gold/[0.06] hover:text-white/80"
+      >
+        <Code2 size={12} className="text-gold/70 transition-transform duration-300 group-hover:rotate-12" />
+        <span>
+          Crafted by{' '}
+          <span className="font-semibold bg-gradient-to-r from-gold to-amber-200 bg-clip-text text-transparent">
+            {DEVELOPER.name}
+          </span>
+        </span>
+        <ArrowUpRight
+          size={12}
+          className={`transition-all duration-300 group-hover:text-gold ${open ? 'text-gold -translate-y-0.5 translate-x-0.5' : 'text-white/30'}`}
+        />
+      </button>
+
+      <div
+        role="menu"
+        className={`absolute bottom-full right-1/2 translate-x-1/2 sm:right-0 sm:translate-x-0 mb-2 w-56 origin-bottom
+                    rounded-xl border border-white/10 bg-neutral-900/95 p-1.5 shadow-2xl backdrop-blur-md
+                    transition-all duration-200 z-50
+                    ${open ? 'opacity-100 scale-100 pointer-events-auto' : 'opacity-0 scale-95 pointer-events-none'}`}
+      >
+        <p className="px-3 pt-1.5 pb-1 font-sans text-[10px] uppercase tracking-wider text-white/30">
+          Contact the developer
+        </p>
+        <a role="menuitem" href={emailHref} onClick={() => setOpen(false)} className={optionClass} tabIndex={open ? 0 : -1}>
+          <Mail size={14} className="text-gold" /> Send an email
+        </a>
+        <a
+          role="menuitem"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+          className={optionClass}
+          tabIndex={open ? 0 : -1}
+        >
+          <MessageCircle size={14} className="text-green-500" /> Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  )
+}
 
 export default function Footer() {
   const { showBlog, logoUrl } = useSiteSettings()
@@ -150,17 +234,11 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-1.5">
-          <p className="font-sans text-xs text-white/20">Licensed by TATO & TTB · Arusha, Tanzania</p>
-          <p className="font-sans text-[11px] text-white/60">
-            Designed &amp; Built by{' '}
-            <a
-              href="mailto:ngoekenedy@gmail.com"
-              className="text-gold hover:text-gold/80 transition-colors underline underline-offset-2"
-            >
-              Kenedy Ngoe
-            </a>
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="font-sans text-xs text-white/30 text-center sm:text-left">
+            © {new Date().getFullYear()} Nelson Tours &amp; Safaris · Licensed by TATO &amp; TTB · Arusha, Tanzania
           </p>
+          <DeveloperCredit />
         </div>
       </div>
     </footer>
