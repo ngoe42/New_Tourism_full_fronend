@@ -448,6 +448,18 @@ async def sitemap_xml(request: Request):
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>{_image_tags(images)}
   </url>""")
+
+            posts = await db.execute(
+                text("SELECT slug, updated_at, cover_image_url, title FROM blog_posts WHERE is_published = TRUE ORDER BY published_at DESC")
+            )
+            for slug, updated, cover, title in posts.fetchall():
+                lastmod = (updated.strftime("%Y-%m-%d") if updated else "2026-06-21")
+                urls.append(f"""  <url>
+    <loc>https://{PRODUCTION_DOMAIN}/blog/{slug}</loc>
+    <lastmod>{lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>{_image_tags([(cover, title)])}
+  </url>""")
     except Exception:
         logger.warning("Failed to fetch dynamic routes for sitemap — using static pages only")
 

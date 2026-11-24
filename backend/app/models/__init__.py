@@ -11,6 +11,7 @@ from app.models.testimonial import Testimonial
 from app.models.experience import Experience
 from app.models.route import Route, RouteImage
 from app.models.site_settings import SiteSettings
+from app.models.blog_post import BlogPost
 
 __all__ = [
     "User",
@@ -33,4 +34,5 @@ __all__ = [
     "Route",
     "RouteImage",
     "SiteSettings",
+    "BlogPost",
 ]

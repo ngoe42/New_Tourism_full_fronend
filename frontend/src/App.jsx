@@ -21,6 +21,7 @@ import AdminTestimonials from './pages/admin/AdminTestimonials'
 import AdminInquiries from './pages/admin/AdminInquiries'
 import AdminExperiences from './pages/admin/AdminExperiences'
 import AdminRoutes from './pages/admin/AdminRoutes'
+import AdminBlog from './pages/admin/AdminBlog'
 import AdminSettings from './pages/admin/AdminSettings'
 import AdminUsers from './pages/admin/AdminUsers'
 import AdminRoles from './pages/admin/AdminRoles'
@@ -31,6 +32,7 @@ import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
 import Experiences from './pages/Experiences'
 import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
 import About from './pages/About'
 import KilimanjaroOverview from './pages/KilimanjaroOverview'
 import TrekkingOverview from './pages/TrekkingOverview'
@@ -86,6 +88,7 @@ function AppRoutes() {
         <Route path="/routes/:slug" element={<PublicLayout><RouteDetail /></PublicLayout>} />
         <Route path="/experiences" element={<PublicLayout title="Experiences — Nelson Tour and Safari" description="Curated luxury experiences across Tanzania — from wildlife safaris to cultural immersions."><Experiences /></PublicLayout>} />
         <Route path="/blog" element={<PublicLayout title="Blog — Nelson Tour and Safari" description="Travel guides, tips, and stories from Tanzania's premier safari and trekking experts."><Blog /></PublicLayout>} />
+        <Route path="/blog/:slug" element={<PublicLayout><BlogPost /></PublicLayout>} />
         <Route path="/about" element={<PublicLayout title="About Us — Nelson Tour and Safari" description="Meet the local experts behind Nelson Tour and Safari — your trusted guide to Tanzania."><About /></PublicLayout>} />
         <Route path="/kilimanjaro" element={<PublicLayout title="Mount Kilimanjaro — Nelson Tour and Safari" description="Climb Mount Kilimanjaro with expert local guides. Choose from multiple routes for the adventure of a lifetime."><KilimanjaroOverview /></PublicLayout>} />
         <Route path="/trekking" element={<PublicLayout title="Trekking — Nelson Tour and Safari" description="Trekking adventures across Tanzania's most breathtaking landscapes with experienced guides."><TrekkingOverview /></PublicLayout>} />
@@ -110,6 +113,7 @@ function AppRoutes() {
           <Route path="inquiries" element={<AdminInquiries />} />
           <Route path="experiences" element={<AdminExperiences />} />
           <Route path="routes" element={<AdminRoutes />} />
+          <Route path="blog" element={<AdminBlog />} />
           <Route path="settings" element={<RequireSuperAdmin><AdminSettings /></RequireSuperAdmin>} />
           <Route path="users" element={<RequireSuperAdmin><AdminUsers /></RequireSuperAdmin>} />
           <Route path="roles" element={<RequireSuperAdmin><AdminRoles /></RequireSuperAdmin>} />

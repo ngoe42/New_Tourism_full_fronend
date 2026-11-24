@@ -1,75 +1,61 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { BookOpen, ArrowRight, Rss } from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
+import { BookOpen, ArrowRight, Rss, ImageOff } from 'lucide-react'
+import { blogApi } from '../api/blog'
+import { resolveImageUrl } from '../utils/imageUrl'
+import { categoryColor, formatPostDate } from '../utils/blog'
 
-const SAMPLE_POSTS = [
-  {
-    id: 1,
-    title: 'Best Time to Climb Kilimanjaro',
-    excerpt: 'Planning your Kilimanjaro summit? Here\'s everything you need to know about weather windows, crowds, and the ideal months to attempt Africa\'s highest peak.',
-    category: 'Kilimanjaro',
-    date: 'March 2025',
-    image: 'https://images.unsplash.com/photo-1621414050345-53db43f7e7ab?w=800&q=80&auto=format&fit=crop',
-    readTime: '6 min read',
-  },
-  {
-    id: 2,
-    title: 'The Great Migration: A Season-by-Season Guide',
-    excerpt: 'Witness one of nature\'s most dramatic spectacles. We break down exactly when and where to find the wildebeest migration throughout the year.',
-    category: 'Wildlife',
-    date: 'February 2025',
-    image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=80&auto=format&fit=crop',
-    readTime: '8 min read',
-  },
-  {
-    id: 3,
-    title: 'Zanzibar Island Hopping: The Complete Guide',
-    excerpt: 'From Stone Town\'s spice markets to the pristine sands of Mnemba Atoll — discover every corner of the Spice Islands with our insider guide.',
-    category: 'Beach & Island',
-    date: 'January 2025',
-    image: 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800&q=80&auto=format&fit=crop',
-    readTime: '7 min read',
-  },
-  {
-    id: 4,
-    title: 'Packing for a Tanzania Safari: The Ultimate List',
-    excerpt: 'Don\'t let packing stress ruin your adventure. Our experienced guides share exactly what to bring — and what to leave at home.',
-    category: 'Travel Tips',
-    date: 'December 2024',
-    image: 'https://images.unsplash.com/photo-1568017388877-13bff411e1b5?w=800&q=80&auto=format&fit=crop',
-    readTime: '5 min read',
-  },
-  {
-    id: 5,
-    title: 'Ngorongoro Crater: Africa\'s Garden of Eden',
-    excerpt: 'Descend into the world\'s largest intact volcanic caldera, home to the densest concentration of wildlife on the planet — including the endangered black rhino.',
-    category: 'Destinations',
-    date: 'November 2024',
-    image: 'https://images.unsplash.com/photo-1551244072-5d12893278bc?w=800&q=80&auto=format&fit=crop',
-    readTime: '6 min read',
-  },
-  {
-    id: 6,
-    title: 'Hot-Air Balloon Safari: What to Expect',
-    excerpt: 'Floating silently over the Serengeti at dawn is a bucket-list experience like no other. Here\'s everything you need to know before you go.',
-    category: 'Experiences',
-    date: 'October 2024',
-    image: 'https://images.unsplash.com/photo-1502920514313-52581002a659?w=800&q=80&auto=format&fit=crop',
-    readTime: '4 min read',
-  },
-]
+function Cover({ post, className = '' }) {
+  const [failed, setFailed] = useState(false)
+  if (!post.cover_image_url || failed) {
+    return (
+      <div className={`w-full h-full bg-gradient-to-br from-green-900 to-green-700 flex items-center justify-center ${className}`}>
+        <ImageOff size={28} className="text-white/30" />
+      </div>
+    )
+  }
+  return (
+    <img
+      src={resolveImageUrl(post.cover_image_url)}
+      alt={post.cover_image_alt || post.title}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${className}`}
+    />
+  )
+}
 
-const categoryColors = {
-  'Kilimanjaro':   'bg-blue-50 text-blue-700',
-  'Wildlife':      'bg-amber-50 text-amber-700',
-  'Beach & Island':'bg-cyan-50 text-cyan-700',
-  'Travel Tips':   'bg-purple-50 text-purple-700',
-  'Destinations':  'bg-green-50 text-green-700',
-  'Experiences':   'bg-orange-50 text-orange-700',
+function CardSkeleton({ big = false }) {
+  return (
+    <div className={`bg-white rounded-3xl overflow-hidden border border-gray-100 animate-pulse ${big ? 'grid md:grid-cols-2 mb-12' : ''}`}>
+      <div className={big ? 'h-64 md:h-80 bg-gray-200' : 'h-48 bg-gray-200'} />
+      <div className="p-6 space-y-3">
+        <div className="h-3 w-24 bg-gray-200 rounded-full" />
+        <div className="h-5 w-3/4 bg-gray-200 rounded" />
+        <div className="h-3 w-full bg-gray-100 rounded" />
+        <div className="h-3 w-2/3 bg-gray-100 rounded" />
+      </div>
+    </div>
+  )
 }
 
 export default function Blog() {
-  const [featured, ...rest] = SAMPLE_POSTS
+  const [activeCategory, setActiveCategory] = useState('All')
+  const { data: posts = [], isLoading, isError } = useQuery({
+    queryKey: ['blog-posts'],
+    queryFn: blogApi.list,
+  })
+
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(posts.map((p) => p.category)))],
+    [posts],
+  )
+  const filtered = activeCategory === 'All' ? posts : posts.filter((p) => p.category === activeCategory)
+  // The admin-chosen featured post leads; otherwise the newest one does.
+  const featured = filtered.find((p) => p.is_featured) ?? filtered[0]
+  const rest = filtered.filter((p) => p !== featured)
 
   return (
     <div className="bg-[#faf8f3] min-h-screen">
@@ -108,28 +94,68 @@ export default function Blog() {
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
+          {/* Category filter */}
+          {categories.length > 2 && (
+            <div className="flex flex-wrap justify-center gap-2 mb-10">
+              {categories.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setActiveCategory(c)}
+                  className={`font-sans text-xs font-semibold px-4 py-2 rounded-full border transition-colors ${
+                    activeCategory === c
+                      ? 'bg-green-900 text-white border-green-900'
+                      : 'bg-white text-gray-600 border-gray-200 hover:border-green-700 hover:text-green-800'
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {isLoading && (
+            <>
+              <CardSkeleton big />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {[0, 1, 2].map((i) => <CardSkeleton key={i} />)}
+              </div>
+            </>
+          )}
+
+          {!isLoading && (isError || !featured) && (
+            <div className="text-center py-16">
+              <BookOpen size={36} className="text-gray-300 mx-auto mb-3" />
+              <p className="font-sans text-gray-500">
+                {isError ? 'We couldn\u2019t load the articles right now. Please try again shortly.' : 'No articles published yet. Check back soon!'}
+              </p>
+            </div>
+          )}
+
           {/* Featured post */}
+          {!isLoading && featured && (
           <motion.div
+            key={featured.id}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+          >
+          <Link
+            to={`/blog/${featured.slug}`}
             className="group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 border border-gray-100 mb-12 grid md:grid-cols-2"
           >
-            <div className="relative h-64 md:h-auto overflow-hidden">
-              <img
-                src={featured.image}
-                alt={featured.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
+            <div className="relative h-64 md:h-auto md:min-h-[320px] overflow-hidden">
+              <Cover post={featured} />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/10" />
             </div>
             <div className="p-8 lg:p-10 flex flex-col justify-center">
               <div className="flex items-center gap-3 mb-4">
-                <span className={`font-sans text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${categoryColors[featured.category]}`}>
+                <span className={`font-sans text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${categoryColor(featured.category)}`}>
                   {featured.category}
                 </span>
-                <span className="font-sans text-xs text-gray-400">{featured.date} · {featured.readTime}</span>
+                <span className="font-sans text-xs text-gray-400">
+                  {formatPostDate(featured.published_at)} · {featured.read_time_minutes} min read
+                </span>
               </div>
               <h2 className="font-serif text-2xl lg:text-3xl font-bold text-green-950 mb-4 group-hover:text-green-700 transition-colors leading-tight">
                 {featured.title}
@@ -137,13 +163,16 @@ export default function Blog() {
               <p className="font-sans text-sm text-gray-500 leading-relaxed mb-6 line-clamp-3">
                 {featured.excerpt}
               </p>
-              <span className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-green-800 hover:text-green-600 transition-colors cursor-pointer">
-                Read Article <ArrowRight size={14} />
+              <span className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-green-800 group-hover:text-green-600 transition-colors">
+                Read Article <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </span>
             </div>
+          </Link>
           </motion.div>
+          )}
 
           {/* Post grid */}
+          {!isLoading && rest.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {rest.map((post, idx) => (
               <motion.div
@@ -152,22 +181,21 @@ export default function Blog() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 border border-gray-100 cursor-pointer"
+              >
+              <Link
+                to={`/blog/${post.slug}`}
+                className="group flex flex-col h-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 border border-gray-100"
               >
                 <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
+                  <Cover post={post} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                 </div>
-                <div className="p-6">
+                <div className="p-6 flex flex-col flex-1">
                   <div className="flex items-center gap-3 mb-3">
-                    <span className={`font-sans text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${categoryColors[post.category]}`}>
+                    <span className={`font-sans text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${categoryColor(post.category)}`}>
                       {post.category}
                     </span>
-                    <span className="font-sans text-[11px] text-gray-400">{post.readTime}</span>
+                    <span className="font-sans text-[11px] text-gray-400">{post.read_time_minutes} min read</span>
                   </div>
                   <h3 className="font-serif text-lg font-bold text-green-950 mb-2 group-hover:text-green-700 transition-colors leading-snug">
                     {post.title}
@@ -175,16 +203,18 @@ export default function Blog() {
                   <p className="font-sans text-sm text-gray-500 leading-relaxed line-clamp-2 mb-4">
                     {post.excerpt}
                   </p>
-                  <div className="flex items-center justify-between">
-                    <span className="font-sans text-xs text-gray-400">{post.date}</span>
+                  <div className="flex items-center justify-between mt-auto">
+                    <span className="font-sans text-xs text-gray-400">{formatPostDate(post.published_at)}</span>
                     <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-green-800 group-hover:text-green-600 transition-colors">
-                      Read <ArrowRight size={12} />
+                      Read <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>
                 </div>
+              </Link>
               </motion.div>
             ))}
           </div>
+          )}
 
           {/* Coming soon notice */}
           <div className="mt-14 text-center">
