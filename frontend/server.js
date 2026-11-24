@@ -2,6 +2,10 @@ import { createServer, request as httpRequest } from 'http'
 import { request as httpsRequest } from 'https'
 import { readFileSync } from 'fs'
 import { extname, join, resolve } from 'path'
+// Writes dist/config.js from env vars. Imported here so `node server.js` is the
+// only start command needed — Railway runs custom start commands without a
+// shell, so `a && b` would silently run only `a` and the container would exit.
+import './generate-config.js'
 
 const PORT = process.env.PORT || 3000
 const DIST = resolve('dist')

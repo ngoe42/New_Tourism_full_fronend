@@ -1,10 +1,10 @@
 /**
  * generate-config.js
  *
- * Runs BEFORE `serve` to inject runtime environment variables into
+ * Imported by server.js on startup to inject runtime environment variables into
  * dist/config.js so the SPA can read them without a rebuild.
  *
- * Usage (package.json → start): node generate-config.js && serve -s dist -l $PORT
+ * Usage: runs automatically via `node server.js` (can also be run on its own).
  *
  * Supported env vars:
  *   VITE_API_URL  — full backend API base, e.g. https://backend-xxx.up.railway.app/api/v1

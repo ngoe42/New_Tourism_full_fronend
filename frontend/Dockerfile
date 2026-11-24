@@ -27,4 +27,4 @@ COPY package.json server.js generate-config.js ./
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "node generate-config.js && node server.js"]
+CMD ["node", "server.js"]
