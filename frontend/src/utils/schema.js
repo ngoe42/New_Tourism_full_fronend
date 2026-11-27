@@ -8,7 +8,7 @@ export const SITE_URL = 'https://nelsontoursandsafaris.com'
 export const SITE_LOGO = `${SITE_URL}/images/logo/logo.png`
 export const ORG_NAME = 'Nelson Tours and Safaris'
 export const ORG_PHONE = '+255750005973'
-export const ORG_EMAIL = 'hello@nelsontoursandsafari.com'
+export const ORG_EMAIL = 'info@nelsontoursandsafaris.com'
 
 // Only confirmed, working profile links — no placeholder "#" hrefs.
 export const ORG_SAME_AS = [
@@ -30,8 +30,8 @@ export function organizationSchema() {
     email: ORG_EMAIL,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Sokoine Road',
-      addressLocality: 'Arusha',
+      addressLocality: 'Hai',
+      addressRegion: 'Kilimanjaro',
       addressCountry: 'TZ',
     },
     areaServed: 'Tanzania',

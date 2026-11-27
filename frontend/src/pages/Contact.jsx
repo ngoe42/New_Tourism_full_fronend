@@ -5,8 +5,8 @@ import BookingForm from '../components/BookingForm'
 const contactInfo = [
   { icon: Phone, label: 'Call Us', value: '+255 750 005 973', sub: 'Mon–Fri, 8am–6pm EAT', href: 'tel:+255750005973' },
   { icon: MessageCircle, label: 'WhatsApp', value: '+255 750 005 973', sub: 'Chat with us instantly', href: 'https://wa.me/255750005973' },
-  { icon: Mail, label: 'Email Us', value: 'hello@nelsontoursandsafari.com', sub: 'Response within 24 hours', href: 'mailto:hello@nelsontoursandsafari.com' },
-  { icon: MapPin, label: 'Visit Us', value: 'Sokoine Road, Arusha', sub: 'Tanzania, East Africa', href: '#' },
+  { icon: Mail, label: 'Email Us', value: 'info@nelsontoursandsafaris.com', sub: 'Response within 24 hours', href: 'mailto:info@nelsontoursandsafaris.com' },
+  { icon: MapPin, label: 'Visit Us', value: 'Hai, Kilimanjaro', sub: 'Tanzania, East Africa', href: 'https://www.google.com/maps/search/?api=1&query=Hai%2C+Kilimanjaro%2C+Tanzania' },
   { icon: Clock, label: 'Office Hours', value: 'Mon–Fri: 8am–6pm', sub: 'Sat: 9am–2pm EAT', href: '#' },
 ]
 
@@ -79,6 +79,7 @@ export default function Contact() {
                 <motion.a
                   key={item.label}
                   href={item.href}
+                  {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -124,19 +125,34 @@ export default function Contact() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="lg:col-span-2 space-y-6"
             >
-              {/* Map placeholder */}
+              {/* Map — Hai, Kilimanjaro */}
               <div className="bg-white rounded-3xl overflow-hidden shadow-sm aspect-[4/3] relative">
-                <img
-                  src="/images/cta-bg.jpg"
-                  alt="Tanzania map"
-                  className="w-full h-full object-cover opacity-80"
+                <iframe
+                  title="Map of Hai, Kilimanjaro, Tanzania"
+                  src="https://www.google.com/maps?q=Hai,+Kilimanjaro,+Tanzania&z=10&output=embed"
+                  className="absolute inset-0 w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
                 />
-                <div className="absolute inset-0 bg-green-950/40 flex items-center justify-center">
-                  <div className="text-center text-white">
-                    <MapPin size={32} className="mx-auto mb-2 text-gold" />
-                    <p className="font-serif text-xl font-semibold">Arusha, Tanzania</p>
-                    <p className="font-sans text-sm text-white/70">Our home base</p>
+                <div className="absolute left-3 right-3 bottom-3 flex items-center justify-between gap-3 bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg pointer-events-auto">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-full bg-green-950 flex items-center justify-center flex-shrink-0">
+                      <MapPin size={16} className="text-gold" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-serif text-base font-semibold text-green-950 leading-tight">Hai, Kilimanjaro</p>
+                      <p className="font-sans text-xs text-gray-500">Our home base · Tanzania</p>
+                    </div>
                   </div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Hai%2C+Kilimanjaro%2C+Tanzania"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-sans text-xs font-semibold text-green-800 hover:text-green-600 whitespace-nowrap"
+                  >
+                    Directions →
+                  </a>
                 </div>
               </div>
 

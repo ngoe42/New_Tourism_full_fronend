@@ -207,9 +207,9 @@ export default function Footer() {
               <Phone size={13} className="text-gold flex-shrink-0" />
               <span className="font-sans text-xs text-white/60 group-hover:text-gold transition-colors">+255 750 005 973</span>
             </a>
-            <a href="mailto:contact@nelsontoursandsafari.com" className="flex items-center gap-2 group">
+            <a href="mailto:info@nelsontoursandsafaris.com" className="flex items-center gap-2 group">
               <Mail size={13} className="text-gold flex-shrink-0" />
-              <span className="font-sans text-xs text-white/60 group-hover:text-gold transition-colors break-all">contact@nelsontoursandsafari.com</span>
+              <span className="font-sans text-xs text-white/60 group-hover:text-gold transition-colors break-all">info@nelsontoursandsafaris.com</span>
             </a>
             <div className="flex items-center gap-2">
               <MapPin size={13} className="text-gold flex-shrink-0" />
