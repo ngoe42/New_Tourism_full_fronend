@@ -213,7 +213,7 @@ export default function Footer() {
             </a>
             <div className="flex items-center gap-2">
               <MapPin size={13} className="text-gold flex-shrink-0" />
-              <span className="font-sans text-xs text-white/60">Arusha, Tanzania</span>
+              <span className="font-sans text-xs text-white/60">Hai, Kilimanjaro, Tanzania</span>
             </div>
           </div>
 
@@ -236,7 +236,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-sans text-xs text-white/30 text-center sm:text-left">
-            © {new Date().getFullYear()} Nelson Tours &amp; Safaris · Licensed by TATO &amp; TTB · Arusha, Tanzania
+            © {new Date().getFullYear()} Nelson Tours &amp; Safaris · Licensed by TATO &amp; TTB · Hai, Kilimanjaro, Tanzania
           </p>
           <DeveloperCredit />
         </div>

@@ -143,7 +143,7 @@ export default function SafariEnhancedSections() {
               There are destinations that impress you, and there are destinations that change you. Tanzania is unambiguously in the second category. This East African nation — home to the Serengeti, the Ngorongoro Crater, the Great Migration, and Mount Kilimanjaro — holds a permanent, unrivalled position at the summit of the world's great wildlife destinations. It is a place of staggering scale, ancient beauty, and encounters that make the ordinary noise of daily life seem very far away indeed.
             </p>
             <p className="font-sans text-gray-600 leading-relaxed text-base mb-8">
-              At Nelson Tours and Safaris, we have spent years perfecting the craft of designing Tanzanian safari experiences that go beyond the itinerary. We are a locally rooted, Arusha-based team of naturalists, destination specialists, and passionate storytellers who believe that the greatest gift we can offer any traveler is genuine connection — with the land, its creatures, and the extraordinary communities that call this country home. Every safari we design carries that belief in every detail.
+              At Nelson Tours and Safaris, we have spent years perfecting the craft of designing Tanzanian safari experiences that go beyond the itinerary. We are a locally rooted, Kilimanjaro-based team of naturalists, destination specialists, and passionate storytellers who believe that the greatest gift we can offer any traveler is genuine connection — with the land, its creatures, and the extraordinary communities that call this country home. Every safari we design carries that belief in every detail.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {[

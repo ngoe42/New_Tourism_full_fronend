@@ -25,7 +25,7 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: SITE_LOGO,
     image: SITE_LOGO,
-    description: 'Tanzanian-owned, Arusha-based safari and Kilimanjaro trekking operator offering luxury wildlife safaris, mountain expeditions, and tailor-made Tanzania travel experiences.',
+    description: 'Tanzanian-owned, Kilimanjaro-based (Hai) safari and Kilimanjaro trekking operator offering luxury wildlife safaris, mountain expeditions, and tailor-made Tanzania travel experiences.',
     telephone: ORG_PHONE,
     email: ORG_EMAIL,
     address: {

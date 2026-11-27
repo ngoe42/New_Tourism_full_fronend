@@ -398,7 +398,7 @@ export default function KilimanjaroEnhancedSections() {
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                'Arusha-based team with deep local mountain expertise',
+                'Hai, Kilimanjaro-based team with deep local mountain expertise',
                 'Personalised pre-climb consultation and itinerary planning',
                 'Strict porter welfare compliance (KPAP certified standards)',
                 'Consistent guide-to-guest ratios — never overloaded',

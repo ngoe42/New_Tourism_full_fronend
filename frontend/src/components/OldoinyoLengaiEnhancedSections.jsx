@@ -91,7 +91,7 @@ export default function OldoinyoLengaiEnhancedSections() {
     },
     {
       q: 'Is it safe to climb Oldoinyo Lengai?',
-      a: 'With the right operator, experienced local guides, and appropriate preparation, Oldoinyo Lengai is a safe and extraordinary adventure. Nelson Tours uses certified local Maasai guides who know the mountain intimately — including its current volcanic activity levels, loose sections, and weather patterns. We carry first aid equipment on every climb, monitor volcanic activity in advance of departures, and maintain contact with our Arusha base throughout the climb. The volcano\'s active nature means we reserve the right to postpone or cancel any climb if conditions are assessed as unsafe.',
+      a: 'With the right operator, experienced local guides, and appropriate preparation, Oldoinyo Lengai is a safe and extraordinary adventure. Nelson Tours uses certified local Maasai guides who know the mountain intimately — including its current volcanic activity levels, loose sections, and weather patterns. We carry first aid equipment on every climb, monitor volcanic activity in advance of departures, and maintain contact with our Hai, Kilimanjaro base throughout the climb. The volcano\'s active nature means we reserve the right to postpone or cancel any climb if conditions are assessed as unsafe.',
     },
     {
       q: 'Can Oldoinyo Lengai be combined with a Tanzania safari?',
@@ -524,11 +524,11 @@ export default function OldoinyoLengaiEnhancedSections() {
               Oldoinyo Lengai is not the kind of mountain where the operator choice is a minor detail. The remoteness of Lake Natron, the volcanic hazards of the terrain, the importance of local Maasai guide relationships, and the logistical demands of a midnight departure in a landscape this wild mean that who you climb with matters enormously.
             </p>
             <p className="font-sans text-white/70 leading-relaxed text-base mb-8">
-              Nelson Tours and Safaris is an Arusha-based, Tanzania-rooted operator with deep partnerships across the Maasai communities of northern Tanzania. Our Lengai guides are local — some grew up within sight of the volcano. They know its moods, its safe lines, and what it means to their people. That knowledge, combined with our operational rigour and private departure model, delivers an experience that is genuinely a cut above the rest.
+              Nelson Tours and Safaris is a Kilimanjaro-based, Tanzania-rooted operator with deep partnerships across the Maasai communities of northern Tanzania. Our Lengai guides are local — some grew up within sight of the volcano. They know its moods, its safe lines, and what it means to their people. That knowledge, combined with our operational rigour and private departure model, delivers an experience that is genuinely a cut above the rest.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                'Tanzania trekking experts — Arusha-based, locally rooted',
+                'Tanzania trekking experts — Kilimanjaro-based, locally rooted',
                 'Trusted long-term partnerships with Maasai summit guides',
                 'Private custom departures — your dates, your pace',
                 'Thorough pre-trip safety planning and volcanic activity monitoring',

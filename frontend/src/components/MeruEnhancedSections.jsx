@@ -393,12 +393,12 @@ export default function MeruEnhancedSections() {
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                'Arusha-based team with deep local Meru mountain expertise',
+                'Kilimanjaro-based team with deep local Meru mountain expertise',
                 'Personalised pre-climb consultation and custom itinerary planning',
                 'Strict porter welfare compliance and above-minimum wages',
                 'Private departures — your dates, your pace, your own guide team',
                 'TANAPA and KINAPA licensed — full regulatory compliance',
-                'Real-time communication with our Arusha operations centre',
+                'Real-time communication with our Hai, Kilimanjaro operations centre',
                 'Seamless hotel coordination and airport transfers',
                 'Optional Kilimanjaro extension after your Meru summit',
               ].map(p => (
