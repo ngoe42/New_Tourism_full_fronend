@@ -7,6 +7,7 @@ import {
 import WhyChooseUs from '../components/WhyChooseUs'
 import CTASection from '../components/CTASection'
 import { useSiteSettings } from '../hooks/useSiteSettings'
+import { resolveTeam, initials } from '../utils/team'
 import { resolveImageUrl } from '../utils/imageUrl'
 
 const fadeUp = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.7 } }
@@ -22,11 +23,6 @@ const services = [
   { icon: Truck, title: 'Airport Transfers & Travel Support', desc: 'From your first landing at Kilimanjaro International Airport to your final departure, we coordinate every transfer, connection, and logistics detail so you can focus entirely on the experience.' },
 ]
 
-const team = [
-  { name: 'Nelson Mwangi', role: 'Founder & Lead Safari Specialist', bio: 'Born in the foothills of Kilimanjaro, Nelson spent his childhood listening to the roar of the Serengeti wind and the call of the bush. Over two decades as a field guide and destination architect, he has quietly built Nelson Tours and Safaris into one of Tanzania\'s most respected adventure companies — combining deep local wisdom with a fierce passion for extraordinary hospitality.', image: '/images/team/nelson.jpg' },
-  { name: 'Amina Rashid', role: 'Safari Operations Manager', bio: 'A graduate of conservation biology with field seasons in the Ngorongoro highlands and the Selous ecosystem, Amina oversees every logistical thread of our safari departures. Her obsessive attention to detail ensures that each trip departs precisely as planned — and that every guest returns home with a story worth telling for life.', image: '/images/team/amina.jpg' },
-  { name: 'David Kimaro', role: 'Senior Kilimanjaro Mountain Guide', bio: 'David has summited Kilimanjaro over two hundred and forty times. A UIMLA-certified high-altitude guide, he is trained in wilderness first aid, supplemental oxygen protocols, and altitude acclimatisation strategy. His calm authority on the mountain has turned anxious climbers into confident summiteers for fifteen consecutive years.', image: '/images/team/david.jpg' },
-]
 
 const safetyItems = [
   { title: 'Altitude Medicine & Oxygen Support', desc: 'All Kilimanjaro expeditions carry supplemental oxygen and pulse oximeters. Our guides conduct daily health checks and are empowered to make descent decisions for guest safety.' },
@@ -44,15 +40,11 @@ const responsibilityItems = [
 ]
 
 export default function About() {
-  const { aboutHeroImage, storyImage1, storyImage2, aboutTeam1Image, aboutTeam2Image, aboutTeam3Image } = useSiteSettings()
+  const { aboutHeroImage, storyImage1, storyImage2, settings } = useSiteSettings()
+  const team = resolveTeam(settings)
   const heroImg   = resolveImageUrl(aboutHeroImage) || '/images/sections/story-guides.jpg'
   const block1Img = resolveImageUrl(storyImage1)    || '/images/sections/story-guides.jpg'
   const block2Img = resolveImageUrl(storyImage2)    || '/images/sections/story-luxury.jpg'
-  const teamImgs  = [
-    resolveImageUrl(aboutTeam1Image) || '/images/team/nelson.jpg',
-    resolveImageUrl(aboutTeam2Image) || '/images/team/amina.jpg',
-    resolveImageUrl(aboutTeam3Image) || '/images/team/david.jpg',
-  ]
 
   return (
     <main className="bg-beige">
@@ -177,11 +169,18 @@ export default function About() {
               Behind every flawless safari departure, every successful Kilimanjaro summit, and every perfectly arranged beach escape is a dedicated team of Tanzanian professionals who care deeply about your experience.
             </p>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {team.map((m, i) => (
-              <motion.div key={m.name} {...fadeUp} transition={{ duration: 0.6, delay: i * 0.12 }} className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:bg-white/10 transition-colors duration-300">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={teamImgs[i]} alt={m.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" onError={e => { e.currentTarget.style.display='none' }} />
+              <motion.div key={`${m.name}-${i}`} {...fadeUp} transition={{ duration: 0.6, delay: i * 0.12 }} className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:bg-white/10 transition-colors duration-300">
+                <div className="aspect-[4/3] overflow-hidden relative bg-gradient-to-br from-green-800 to-green-950">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="w-24 h-24 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center font-serif text-3xl font-semibold text-gold">
+                      {initials(m.name)}
+                    </span>
+                  </div>
+                  {m.image && (
+                    <img src={resolveImageUrl(m.image)} alt={m.name} className="relative w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" onError={e => { e.currentTarget.style.display='none' }} />
+                  )}
                 </div>
                 <div className="p-7">
                   <p className="font-sans text-xs font-semibold uppercase tracking-widest text-gold mb-1">{m.role}</p>

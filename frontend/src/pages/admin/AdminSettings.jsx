@@ -9,6 +9,7 @@ import { settingsApi } from '../../api/settings'
 import apiClient from '../../api/client'
 import { resolveImageUrl } from '../../utils/imageUrl'
 import extractError from '../../utils/extractError'
+import TeamMembersEditor from './TeamMembersEditor'
 
 /* ── Reusable image-upload card ──────────────────────────────────────────── */
 function ImageCard({ icon: Icon, iconBg, iconColor, title, description, field, currentUrl, onSaved }) {
@@ -644,36 +645,9 @@ export default function AdminSettings() {
             currentUrl={settings?.about_hero_image ?? null}
             onSaved={invalidate}
           />
-          <ImageCard
-            icon={ImageIcon}
-            iconBg="bg-amber-50"
-            iconColor="text-amber-600"
-            title="Team Photo — Nelson Mwangi (Founder)"
-            description="Photo for Nelson Mwangi, Founder & Head Guide. Recommended: 400×400 px, square or portrait."
-            field="about_team_1_image"
-            currentUrl={settings?.about_team_1_image ?? null}
-            onSaved={invalidate}
-          />
-          <ImageCard
-            icon={ImageIcon}
-            iconBg="bg-amber-50"
-            iconColor="text-amber-600"
-            title="Team Photo — Amina Rashid (Operations)"
-            description="Photo for Amina Rashid, Safari Operations Manager. Recommended: 400×400 px, square or portrait."
-            field="about_team_2_image"
-            currentUrl={settings?.about_team_2_image ?? null}
-            onSaved={invalidate}
-          />
-          <ImageCard
-            icon={ImageIcon}
-            iconBg="bg-amber-50"
-            iconColor="text-amber-600"
-            title="Team Photo — David Kimaro (Senior Guide)"
-            description="Photo for David Kimaro, Senior Mountain Guide. Recommended: 400×400 px, square or portrait."
-            field="about_team_3_image"
-            currentUrl={settings?.about_team_3_image ?? null}
-            onSaved={invalidate}
-          />
+        </div>
+        <div className="mt-4">
+          <TeamMembersEditor settings={settings} onSaved={invalidate} />
         </div>
       </section>
 

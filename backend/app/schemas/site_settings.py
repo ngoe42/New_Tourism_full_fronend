@@ -3,6 +3,18 @@ from typing import Optional
 from pydantic import BaseModel, Field, field_validator
 
 
+class TeamMember(BaseModel):
+    name: str = Field(..., min_length=1, max_length=120)
+    role: str = Field("", max_length=160)
+    bio: str = Field("", max_length=1500)
+    image: Optional[str] = Field(None, max_length=2000)
+
+    @field_validator("name", "role", "bio", mode="before")
+    @classmethod
+    def strip_text(cls, v):
+        return v.strip() if isinstance(v, str) else v
+
+
 class SiteSettingsResponse(BaseModel):
     id: int
     show_prices: bool
@@ -26,6 +38,7 @@ class SiteSettingsResponse(BaseModel):
     about_team_1_image: Optional[str] = None
     about_team_2_image: Optional[str] = None
     about_team_3_image: Optional[str] = None
+    about_team: Optional[list[dict]] = None
     wonders_kilimanjaro_image: Optional[str] = None
     wonders_safari_image: Optional[str] = None
     updated_at: datetime
@@ -36,6 +49,11 @@ class SiteSettingsResponse(BaseModel):
     @classmethod
     def coerce_hero_images(cls, v):
         return v if isinstance(v, list) else []
+
+    @field_validator("about_team", mode="before")
+    @classmethod
+    def coerce_team(cls, v):
+        return v if isinstance(v, list) else None
 
 
 class SiteSettingsUpdate(BaseModel):
@@ -59,6 +77,7 @@ class SiteSettingsUpdate(BaseModel):
     about_team_1_image: Optional[str] = Field(None, max_length=2000)
     about_team_2_image: Optional[str] = Field(None, max_length=2000)
     about_team_3_image: Optional[str] = Field(None, max_length=2000)
+    about_team: Optional[list[TeamMember]] = Field(None, max_length=12)
     wonders_kilimanjaro_image: Optional[str] = Field(None, max_length=2000)
     wonders_safari_image: Optional[str] = Field(None, max_length=2000)
 

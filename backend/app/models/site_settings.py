@@ -29,6 +29,8 @@ class SiteSettings(Base):
     about_team_1_image: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     about_team_2_image: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     about_team_3_image: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    # About page team: list of {name, role, bio, image}. NULL → frontend defaults.
+    about_team: Mapped[Optional[list]] = mapped_column(JSON, nullable=True)
     wonders_kilimanjaro_image: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     wonders_safari_image: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     send_payment_email: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
